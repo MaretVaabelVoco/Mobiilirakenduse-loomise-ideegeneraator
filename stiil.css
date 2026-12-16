@@ -1,61 +1,140 @@
 :root {
   color-scheme: light;
-  --canvas: #f5f4ed;
-  --paper: #fffefa;
-  --ink: #172a22;
-  --muted: #46564d;
-  --line: #d3dbce;
-  --green: #214e3b;
-  --green-hover: #153a2b;
-  --tint: #e6efe2;
-  --focus: #78501b;
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-  color: var(--ink);
-  background: var(--canvas);
+  color: #24213b;
+  background: #f5f3fc;
+  --lilla: #47328e;
+  --tume-lilla: #33216e;
+  --hele-lilla: #ece5fa;
+  --joon: #ddd5ee;
+  --vaikne: #554d68;
 }
 
 * { box-sizing: border-box; }
-body { margin: 0; font-size: 1rem; line-height: 1.6; }
-.wrap { width: min(100% - 2.5rem, 61rem); margin-inline: auto; }
-.masthead { border-bottom: 1px solid var(--line); padding-block: 0.9rem; }
-.masthead .wrap { font-size: 0.88rem; font-weight: 650; color: var(--green); }
-.masthead span { margin-inline: 0.35rem; }
-main { padding-block: clamp(2.65rem, 6vw, 4.5rem) 4rem; }
-.hero { margin-bottom: 2rem; }
-h1, h3 { font-family: Georgia, serif; font-weight: 600; }
-h1 { margin: 0; font-size: clamp(2.4rem, 7vw, 5rem); line-height: 1.07; letter-spacing: -0.045em; overflow-wrap: anywhere; }
-.hero p { margin: 0.95rem 0 0; max-width: 46ch; font-size: 1.13rem; }
-p { color: var(--muted); margin: 0 0 0.9rem; }
-.workspace { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 2fr); gap: 1.05rem; }
-.card { border: 1px solid var(--line); border-radius: 1.2rem; background: var(--paper); padding: clamp(1.05rem, 3vw, 1.85rem); }
-h2 { font-size: 1.1rem; margin: 0 0 0.5rem; }
-h3 { font-size: clamp(1.65rem, 4vw, 2.5rem); line-height: 1.18; letter-spacing: -0.025em; margin: 0 0 0.75rem; overflow-wrap: anywhere; }
-#topics { display: grid; gap: 0.5rem; }
-button, textarea { font: inherit; }
-button { min-height: 2.75rem; border-radius: 0.55rem; padding: 0.52rem 0.92rem; font-weight: 650; cursor: pointer; }
-button:focus-visible, textarea:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
-.topic { text-align: left; color: var(--green); background: var(--paper); border: 1px solid var(--line); }
-.topic:hover:not(:disabled) { background: var(--tint); }
-.topic[aria-pressed="true"], .topic[aria-pressed="true"]:hover { color: white; background: var(--green); border-color: var(--green); }
-.idea { background: var(--tint); display: flex; flex-direction: column; align-items: flex-start; }
-.idea h2 { color: var(--green); margin-bottom: 1.3rem; }
-.idea .primary { margin-top: auto; }
-.prompt { border-left: 3px solid #79917f; color: var(--ink); padding-left: 0.85rem; margin-bottom: 1.4rem; font-weight: 580; }
-.prompt:empty, #idea-description:empty, #status:empty { display: none; }
-.primary { background: var(--green); color: white; border: 1px solid var(--green); }
-.primary:hover:not(:disabled) { background: var(--green-hover); }
-.primary span { margin-left: 0.35em; }
-button:disabled, .topic:disabled { background: #e1e6de; color: #4a574e; border-color: #b7c3b4; cursor: default; }
-.plan { margin-top: 1.05rem; }
-label { display: block; font-size: 0.92rem; font-weight: 650; margin-bottom: 0.4rem; }
-textarea { display: block; width: 100%; padding: 0.65rem 0.8rem; border: 1px solid #8a9b8e; border-radius: 0.55rem; color: var(--ink); background: var(--paper); resize: vertical; }
-textarea::placeholder { color: var(--muted); opacity: 1; }
-.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.65rem 1rem; margin-top: 0.85rem; }
-.actions p { flex: 1 1 16rem; margin: 0; }
-.note { margin: 0.8rem 0 0; font-size: 0.87rem; }
+body { margin: 0; line-height: 1.55; }
+button { font: inherit; }
+[hidden] { display: none; }
 
-@media (max-width: 41rem) {
-  .workspace { grid-template-columns: minmax(0, 1fr); }
-  #topics { grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr)); }
-  .topic { text-align: center; }
+.leht {
+  width: min(100% - 2rem, 62rem);
+  margin-inline: auto;
+  padding-block: clamp(2.5rem, 7vw, 5rem);
+}
+
+.sissejuhatus { text-align: center; margin-bottom: 2rem; }
+.taring {
+  display: inline-grid;
+  place-items: center;
+  width: 3.2rem;
+  height: 3.2rem;
+  border-radius: 0.9rem;
+  background: var(--lilla);
+  color: white;
+  font-family: "Segoe UI Symbol", system-ui, sans-serif;
+  font-size: 2.2rem;
+  line-height: 1;
+}
+
+h1 {
+  max-width: 20ch;
+  margin: 0.7rem auto;
+  font-size: clamp(2.1rem, 5.2vw, 4rem);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+}
+
+.sissejuhatus p { margin: 0; color: var(--vaikne); font-size: 1.1rem; }
+.generaator { text-align: center; }
+
+.kaardid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin-bottom: 1.15rem;
+}
+
+.kaart {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding: clamp(1rem, 2.5vw, 1.6rem);
+  border: 1px solid var(--joon);
+  border-top: 4px solid #7655bf;
+  border-radius: 1rem;
+  background: #fff;
+  text-align: left;
+}
+
+.kaart:nth-child(2) { border-top-color: #4270a8; }
+.kaart:nth-child(3) { border-top-color: #4a806f; }
+
+.kaardi-pealkiri {
+  margin: 0;
+  color: var(--vaikne);
+  font-size: 0.79rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.kaardi-vaartus {
+  margin: 0.5rem 0 1.2rem;
+  color: #2c2248;
+  font-size: clamp(1.25rem, 2.7vw, 1.7rem);
+  font-weight: 720;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.kaardi-nupud { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: auto; }
+.nupp {
+  min-height: 2.75rem;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid var(--joon);
+  border-radius: 0.55rem;
+  background: #fff;
+  color: var(--tume-lilla);
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.nupp:hover { background: var(--hele-lilla); }
+.nupp:focus-visible { outline: 3px solid #8350ab; outline-offset: 3px; }
+.nupp span { margin-right: 0.15rem; }
+.nupp[aria-pressed="true"] { background: #ded0f5; border-color: #a48ac9; }
+.pohinupp { padding-inline: 1.15rem; background: var(--lilla); border-color: var(--lilla); color: #fff; }
+.pohinupp:hover { background: var(--tume-lilla); }
+.nupp:disabled { background: #eeeaf4; border-color: var(--joon); color: #645972; cursor: default; }
+.lukuteade { margin: 0.55rem 0 0; color: var(--vaikne); font-size: 0.9rem; }
+
+.tulemus {
+  margin-top: 1.65rem;
+  padding: clamp(1.1rem, 4vw, 2.25rem);
+  border-radius: 1rem;
+  background: #2b2049;
+  color: #fff;
+}
+
+.tulemus h2 { margin: 0 0 0.45rem; color: #e4d8fa; font-size: 1.05rem; }
+.kombinatsioon {
+  margin: 0;
+  font-size: clamp(1.4rem, 3.3vw, 2.35rem);
+  font-weight: 720;
+  line-height: 1.22;
+  overflow-wrap: anywhere;
+}
+
+.arutelu { margin-block: 1.4rem 1.2rem; padding-top: 1.2rem; border-top: 1px solid #5b4b78; }
+.arutelu h3 { margin: 0 0 0.5rem; font-size: 1rem; }
+.arutelu ol { margin: 0; padding-left: 1.5rem; color: #f1eafb; }
+.arutelu li { padding-left: 0.2rem; }
+.arutelu li + li { margin-top: 0.25rem; }
+.kopeerimine { display: flex; align-items: center; flex-wrap: wrap; gap: 0.6rem 1rem; }
+.kopeerimisteade { margin: 0; color: #f1eafb; font-size: 0.92rem; }
+.kopeerimisteade:empty { display: none; }
+
+@media (max-width: 43rem) {
+  .kaardid { grid-template-columns: 1fr; }
+  .kaart { padding: 1rem; }
 }

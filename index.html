@@ -3,52 +3,59 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f4ed">
-  <title>Ideegeneraator · Minu õppeplaan</title>
+  <meta name="theme-color" content="#f5f3fc">
+  <title>Mobiilirakenduse ideegeneraator</title>
   <link rel="stylesheet" href="stiil.css">
   <script src="ideed.js" defer></script>
   <script src="rakendus.js" defer></script>
 </head>
 <body>
-  <header class="masthead">
-    <div class="wrap">Minu õppeplaan <span aria-hidden="true">/</span> Täiendav võimalus</div>
-  </header>
-  <main class="wrap">
-    <div class="hero">
-      <h1>Ideegeneraator</h1>
-      <p>Vali õppimise teema, leia üks idee ja sõnasta sellest tegevus, mida saad oma õppeplaani lisada.</p>
-    </div>
+  <main class="leht">
+    <header class="sissejuhatus">
+      <span class="taring" aria-hidden="true">⚄</span>
+      <h1>Mobiilirakenduse ideegeneraator</h1>
+      <p>Kombineeri kolm elementi ja leia uus rakenduse idee!</p>
+    </header>
 
-    <div class="workspace">
-      <section class="card controls" aria-labelledby="topics-heading">
-        <h2 id="topics-heading">Vali teema</h2>
-        <p>Millest tahad alustada?</p>
-        <div id="topics" role="group" aria-labelledby="topics-heading"></div>
-        <noscript><p>Ideegeneraatori kasutamiseks luba brauseris JavaScript.</p></noscript>
-      </section>
+    <section class="generaator" aria-label="Kombinatsiooni valikud">
+      <div id="kaardid" class="kaardid"></div>
+      <button id="genereeri" class="nupp pohinupp" type="button" disabled>
+        <span aria-hidden="true">⟳</span> Genereeri uus idee
+      </button>
+      <p id="lukuteade" class="lukuteade" role="status" hidden>Kõik elemendid on lukus. Uue idee jaoks ava vähemalt üks lukk.</p>
+      <noscript><p>Ideegeneraatori kasutamiseks luba brauseris JavaScript.</p></noscript>
+    </section>
 
-      <section class="card idea" aria-labelledby="idea-heading">
-        <h2 id="idea-heading">Proovi seda ideed</h2>
-        <div id="suggestion" aria-live="polite" aria-atomic="true">
-          <h3 id="idea-title">Vali alustamiseks teema</h3>
-          <p id="idea-description"></p>
-          <p id="idea-prompt" class="prompt"></p>
-        </div>
-        <button id="next-idea" class="primary" type="button" disabled>Loosi uus idee <span aria-hidden="true">↻</span></button>
-      </section>
-    </div>
+    <section class="tulemus" aria-labelledby="tulemuse-pealkiri">
+      <h2 id="tulemuse-pealkiri">Sinu kombinatsioon</h2>
+      <p id="kombinatsioon" class="kombinatsioon" aria-live="polite" aria-atomic="true"></p>
 
-    <section class="card plan" aria-labelledby="plan-heading">
-      <h2 id="plan-heading">Minu järgmine samm</h2>
-      <p id="plan-help">Pane kirja, mida teed ja millal. Seejärel kopeeri tekst Moodle’i ülesandesse „Minu õppeplaan“.</p>
-      <label for="draft">Minu tegevus ja aeg</label>
-      <textarea id="draft" rows="4" maxlength="4000" aria-describedby="plan-help" placeholder="Näiteks teisipäeval kell 17.00 vaatan 15 minutit üle selle nädala õppematerjali."></textarea>
-      <div class="actions">
-        <button id="copy" class="primary" type="button" disabled>Kopeeri õppeplaani</button>
-        <p id="status" role="status"></p>
+      <div class="arutelu">
+        <h3>Mõtle koos meeskonnaga:</h3>
+        <ol>
+          <li>Millist probleemi võiks selline rakendus lahendada?</li>
+          <li>Kes oleksid selle kasutajad?</li>
+          <li>Millised oleksid kolm põhifunktsiooni?</li>
+          <li>Kas idee on kursuse jooksul teostatav?</li>
+        </ol>
       </div>
-      <p id="storage-note" class="note">Mustand jääb sellesse brauserisse. Moodle’isse saad selle ise kleepida.</p>
+
+      <div class="kopeerimine">
+        <button id="kopeeri" class="nupp kopeerimisnupp" type="button" disabled>Kopeeri kombinatsioon</button>
+        <p id="kopeerimisteade" class="kopeerimisteade" role="status"></p>
+      </div>
     </section>
   </main>
+
+  <template id="kaardi-mall">
+    <article class="kaart">
+      <h2 class="kaardi-pealkiri"></h2>
+      <p class="kaardi-vaartus"></p>
+      <div class="kaardi-nupud">
+        <button class="nupp vaheta" type="button"><span aria-hidden="true">⟳</span> Vaheta</button>
+        <button class="nupp lukusta" type="button" aria-pressed="false">Lukusta</button>
+      </div>
+    </article>
+  </template>
 </body>
 </html>
